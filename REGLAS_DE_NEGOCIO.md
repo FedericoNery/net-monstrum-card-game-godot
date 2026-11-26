@@ -46,9 +46,11 @@ Una batalla se gana ganando **2 de 3 rondas**. Cada ronda se compone de 6 fases,
 1. **Start Phase** — se determina quién empieza la ronda.
 2. **Draw Phase** — ambos jugadores roban 6 cartas de su carpeta a la mano. Si un jugador no puede robar 6 cartas (se quedó sin mazo), pierde la batalla. Durante la batalla, la mano tiene un máximo de 10 cartas.
 3. **Load Phase** — los jugadores pueden jugar cartas de programación (con restricciones: no todas las cartas de programación están permitidas en esta fase). Los turnos se alternan hasta que ambos jugadores deciden pasar.
-4. **Summon Phase** — se invocan Digimon al campo, siempre que se disponga de la S-Energy necesaria (ver sección 6).
+4. **Summon Phase** — se invocan Digimon al campo, siempre que se disponga de la S-Energy necesaria (ver sección 6). La invocación es **en bloque y simultánea**: cada jugador elige en secreto todos los Digimon que va a invocar (el costo total por color tiene que alcanzar con su S-Energy y el campo admite hasta 5) y confirma. Cuando los dos confirmaron, todos los Digimon elegidos aparecen juntos en el campo.
 5. **Compile Phase** — igual que Load Phase (turnos alternados hasta que ambos pasen), pero acá sí se puede jugar cualquier carta de programación sin restricción.
 6. **Battle Phase** — los Digimon del campo se enfrentan. Se compara AP contra HP: el/los Digimon que llegan a 0 HP van a la basura. Gana la ronda quien deja al rival sin Digimon o con menos recursos en el campo. Si ambos jugadores quedan en 0 al mismo tiempo, **pierde el jugador retador** de la batalla.
+
+**Fin de ronda**: los Digimon que quedaron en el campo y las cartas que quedaron en la mano van a la basura. La S-Energy acumulada se conserva para la ronda siguiente.
 
 ## 5. Mecánica de resolución de cartas de programación
 
@@ -89,12 +91,12 @@ Existen 6 colores de energía: **blanco, azul, verde, rojo, negro y marrón**.
 | Nivel de Digimon | Costo en S-Energy |
 |---|---|
 | Baby | 0 (gratis) |
-| Rookie | 1 |
-| Champion | 2 |
-| Ultimate | 3 |
-| Mega | 4 |
+| Rookie | 0 (gratis) |
+| Champion | 1 |
+| Ultimate | 2 |
+| Mega | 3 |
 
-> **Nota sobre esta tabla**: el material fuente en inglés (la guía original de Digimon World 2003 y una FAQ de Digimon World 3 incluida junto con el resto del material) describe los costos como Rookie = gratis, Champion = 1, Ultimate = 2, Mega = 3, sin mencionar el nivel Baby. La tabla de arriba corresponde a la versión ya adaptada en español para este proyecto (que sí incluye Baby y corre los demás niveles un paso), y se tomó como la canónica por ser la pensada específicamente para este juego. **Confirmar que esta es la tabla que se quiere usar** antes de tomarla como definitiva para el diseño.
+Regla general: Baby y Rookie son gratis; desde Champion, **costo = nivel − 1** (con Baby = 0, Rookie = 1, Champion = 2, Ultimate = 3, Mega = 4). Coincide con el material fuente en inglés (Rookie gratis, Champion 1, Ultimate 2, Mega 3) y agrega Baby como gratis. Tabla confirmada para este proyecto.
 
 ## 7. Combos
 

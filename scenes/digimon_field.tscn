@@ -11,16 +11,16 @@ script = ExtResource("1_script")
 position = Vector2(0, 0)
 
 [node name="Slot1" type="Marker2D" parent="Slots"]
-position = Vector2(220, 0)
+position = Vector2(260, 0)
 
 [node name="Slot2" type="Marker2D" parent="Slots"]
-position = Vector2(440, 0)
+position = Vector2(520, 0)
 
 [node name="Slot3" type="Marker2D" parent="Slots"]
-position = Vector2(660, 0)
+position = Vector2(780, 0)
 
 [node name="Slot4" type="Marker2D" parent="Slots"]
-position = Vector2(880, 0)
+position = Vector2(1040, 0)
 
 [node name="CardsContainer" type="Node2D" parent="."]
 

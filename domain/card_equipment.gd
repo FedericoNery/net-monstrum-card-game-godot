@@ -1,16 +1,35 @@
-class_name CardEquipment extends Card
+class_name CardEquipment extends CardProgramming
+# Equipment: programación que da un bonus permanente de AP/HP a uno, varios o todos
+# tus Digimon. El bonus dura mientras el Digimon siga en el campo.
+
 var attackPoints: int
 var healthPoints: int
 var targetScope: String
 var quantityOfTargets: Variant
-	
-func _init(card_data):
+
+func _init(card_data: Dictionary = {}) -> void:
+	attackPoints = card_data.get("attackPoints", 0)
+	healthPoints = card_data.get("healthPoints", 0)
+	targetScope = card_data.get("targetScope", "UNIQUE")
+	quantityOfTargets = card_data.get("quantityOfTargets", 1)
 	super._init(card_data)
-	attackPoints = card_data.attackPoints
-	healthPoints = card_data.healthPoints
-	targetScope = card_data.targetScope
-	quantityOfTargets = card_data.quantityOfTargets
-	description = _build_description()
+	type = DB.CARD_TYPE.EQUIPMENT
+
+func _default_effects() -> Array:
+	var scope := "one"
+	var count := 1
+	match targetScope:
+		"PARTIAL":
+			scope = "n"
+			count = int(quantityOfTargets)
+		"ALL":
+			scope = "all"
+	return [{
+		"op": "modify_stats",
+		"ap": attackPoints,
+		"hp": healthPoints,
+		"target": {"zone": "field", "side": "own", "scope": scope, "count": count},
+	}]
 
 func _build_description() -> String:
 	var parts: Array[String] = []
@@ -27,6 +46,6 @@ func _build_description() -> String:
 		"PARTIAL":
 			target_text = "a %d Digimon" % quantityOfTargets
 		"ALL":
-			target_text = "a todos los Digimon"
+			target_text = "a todos tus Digimon"
 
 	return "Otorga %s %s." % [bonus_text, target_text]

@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 
 [node name="GameBoard" parent="." instance=ExtResource("2_board")]
+auto_start = false
 
 [node name="DebugUI" type="CanvasLayer" parent="."]
 layer = 2

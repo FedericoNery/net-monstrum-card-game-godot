@@ -5,10 +5,11 @@
 [node name="TestPlayerHand" type="Node2D"]
 
 [node name="PlayerHand" parent="." instance=ExtResource("1_hand")]
+demo_cards = 6
 
 [node name="Info" type="Label" parent="."]
 offset_left = 40.0
 offset_top = 40.0
 offset_right = 900.0
 offset_bottom = 90.0
-text = "Test aislado de la mano del jugador (6 cartas en abanico, todas Agumon por el mismo bug conocido)."
+text = "Test aislado de la mano del jugador: 6 cartas al azar (Digimon y Programación)."

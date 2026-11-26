@@ -13,13 +13,16 @@
 script = ExtResource("1_script")
 
 [node name="Player2Field" parent="." instance=ExtResource("2_field")]
-position = Vector2(500, 320)
+position = Vector2(640, 215)
+scale = Vector2(0.5, 0.5)
 
 [node name="Player1Field" parent="." instance=ExtResource("2_field")]
-position = Vector2(500, 680)
+position = Vector2(640, 445)
+scale = Vector2(0.5, 0.5)
 
 [node name="Player2HandRow" type="Node2D" parent="."]
-position = Vector2(700, 160)
+position = Vector2(700, 20)
+scale = Vector2(0.35, 0.35)
 
 [node name="Player1Hand" parent="." instance=ExtResource("3_hand")]
 

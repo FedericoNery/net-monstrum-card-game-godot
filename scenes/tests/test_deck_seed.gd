@@ -1,10 +1,10 @@
 extends Node2D
 
 func _ready() -> void:
-	var decks := [_build_deck_agumon_line(), _build_deck_gatomon_line()]
+	var decks: Array[Deck] = [_build_deck_agumon_line(), _build_deck_gatomon_line()]
 	var lines: Array[String] = []
 	for deck in decks:
-		var errors := deck.validate()
+		var errors: Array[String] = deck.validate()
 		if not errors.is_empty():
 			lines.append("%s: INVALIDO -> %s" % [deck.deck_name, ", ".join(errors)])
 			continue

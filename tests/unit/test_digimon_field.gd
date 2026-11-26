@@ -10,7 +10,7 @@ func before_each() -> void:
 
 func test_summon_adds_card_to_field() -> void:
 	var agumon: CardDigimon = DB.get_card_by_id(AGUMON_ID)
-	var node := field.summon_digimon_to_field(agumon)
+	var node = field.summon_digimon_to_field(agumon)
 	assert_not_null(node)
 	assert_eq(field.field_cards.size(), 1)
 
@@ -21,7 +21,7 @@ func test_summon_respects_slot_limit() -> void:
 		field.summon_digimon_to_field(agumon)
 	assert_eq(field.field_cards.size(), slot_count)
 
-	var overflow := field.summon_digimon_to_field(agumon)
+	var overflow = field.summon_digimon_to_field(agumon)
 	assert_null(overflow)
 	assert_eq(field.field_cards.size(), slot_count)
 
@@ -39,7 +39,7 @@ func test_combo_deactivates_when_dropping_below_threshold() -> void:
 	var agumon: CardDigimon = DB.get_card_by_id(AGUMON_ID)
 	field.summon_digimon_to_field(agumon)
 	field.summon_digimon_to_field(agumon)
-	var third_node := field.summon_digimon_to_field(agumon)
+	var third_node = field.summon_digimon_to_field(agumon)
 	assert_signal_emitted(field, "combo_activated")
 
 	field.remove_digimon_from_field(third_node)
@@ -47,6 +47,6 @@ func test_combo_deactivates_when_dropping_below_threshold() -> void:
 
 func test_remove_digimon_from_field_clears_entry() -> void:
 	var agumon: CardDigimon = DB.get_card_by_id(AGUMON_ID)
-	var node := field.summon_digimon_to_field(agumon)
+	var node = field.summon_digimon_to_field(agumon)
 	field.remove_digimon_from_field(node)
 	assert_eq(field.field_cards.size(), 0)

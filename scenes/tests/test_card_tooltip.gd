@@ -9,11 +9,11 @@ func _ready() -> void:
 	digimon_card.card_selected.connect(_on_card_selected)
 	add_child(digimon_card)
 
-	#var program_card = card_scene.instantiate()
-	#program_card.set_card_data(DB.get_card_by_id("664e8b7ceb0218b7c40ce0e5"))
-	#program_card.position = Vector2(800, 400)
-	#program_card.card_selected.connect(_on_card_selected)
-	#add_child(program_card)
+	var program_card = card_scene.instantiate()
+	program_card.set_card_data(DB.get_card_by_id("664e8b7ceb0218b7c40ce0e5"))
+	program_card.position = Vector2(800, 400)
+	program_card.card_selected.connect(_on_card_selected)
+	add_child(program_card)
 
 func _on_card_selected(card_data: Card, is_selected: bool) -> void:
 	if is_selected:

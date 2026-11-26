@@ -1,8 +1,7 @@
 extends Node2D
 
 const CARD_SCENE := preload("res://scenes/card.tscn")
-const COMBO_MIN_COPIES := 3
-const COMBO_BONUS_4PLUS := 0  # TBD: REGLAS_DE_NEGOCIO.md sección 7 no define el valor exacto del bonus de 4+
+const COMBO_MIN_COPIES := BattleResolver.COMBO_MIN_COPIES
 
 signal digimon_added(card_node: Node)
 signal digimon_removed(card_node: Node)
@@ -27,6 +26,35 @@ func summon_digimon_to_field(card_data: CardDigimon) -> Node:
 	digimon_added.emit(card_node)
 	_check_combos()
 	return card_node
+
+# Deja en pantalla exactamente los Digimon de `field` (Array[FieldDigimon] del estado de
+# la partida), reutilizando nodos y mostrando su AP/HP actual.
+func sync_field(field: Array) -> void:
+	for entry in field_cards.duplicate():
+		if not entry.has("fd") or not entry.fd in field:
+			field_cards.erase(entry)
+			entry.node.queue_free()
+			digimon_removed.emit(entry.node)
+	for fd in field:
+		if _entry_for(fd) == null:
+			var card_node = CARD_SCENE.instantiate()
+			$CardsContainer.add_child(card_node)
+			card_node.set_card_data(fd.card)
+			card_node.set_interactive(false)
+			field_cards.append({"node": card_node, "data": fd.card, "fd": fd})
+			digimon_added.emit(card_node)
+	field_cards.sort_custom(func(a, b): return field.find(a.fd) < field.find(b.fd))
+	for i in range(field_cards.size()):
+		var entry: Dictionary = field_cards[i]
+		entry.node.position = $Slots.get_child(mini(i, $Slots.get_child_count() - 1)).position
+		entry.node.update_stats_display(entry.fd.ap, entry.fd.hp)
+	_check_combos()
+
+func _entry_for(fd) -> Variant:
+	for entry in field_cards:
+		if entry.get("fd") == fd:
+			return entry
+	return null
 
 func remove_digimon_from_field(card_node: Node) -> void:
 	field_cards = field_cards.filter(func(e): return e.node != card_node)
@@ -54,11 +82,8 @@ func rpc_remove_digimon(field_index: int) -> void:
 		return
 	remove_digimon_from_field(field_cards[field_index].node)
 
-func activate_program_card() -> void:
-	pass  # fuera de alcance de este trabajo
-
-# --- Prototipo mínimo de detección de combo (ver IMPLEMENTACION_GODOT.md sección 3:
-# esto es un stand-in temporal, a extraer como ComboResolver propio cuando exista lógica real) ---
+# --- Visualización de combos. La regla que se usa en batalla vive en
+# domain/battle_resolver.gd (BattleResolver.units_for); acá solo se muestra. ---
 func _check_combos() -> void:
 	var groups: Dictionary = {}
 	for entry in field_cards:
@@ -81,11 +106,12 @@ func _sum_stats(group: Array) -> Dictionary:
 	var total_ap := 0
 	var total_hp := 0
 	for entry in group:
-		total_ap += entry.data.attackPoints
-		total_hp += entry.data.healthPoints
+		# Si el Digimon viene del estado de la partida, se usan sus stats actuales.
+		total_ap += entry.fd.ap if entry.has("fd") else entry.data.attackPoints
+		total_hp += entry.fd.hp if entry.has("fd") else entry.data.healthPoints
 	if group.size() >= 4:
-		total_ap += COMBO_BONUS_4PLUS
-		total_hp += COMBO_BONUS_4PLUS
+		total_ap += BattleResolver.COMBO_BONUS_4PLUS_AP
+		total_hp += BattleResolver.COMBO_BONUS_4PLUS_HP
 	return {"ap": total_ap, "hp": total_hp}
 
 func _centroid(group: Array) -> Vector2:

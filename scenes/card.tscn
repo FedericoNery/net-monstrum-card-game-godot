@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=3 uid="uid://c3dkcjwu0p4gn"]
 
-[ext_resource type="Script" uid="uid://gq74fjisuoot" path="res://card.gd" id="1_rjlel"]
+[ext_resource type="Script" uid="uid://gq74fjisuoot" path="res://card_component.gd" id="1_rjlel"]
 [ext_resource type="FontFile" uid="uid://cmeisn73ayjqi" path="res://fonts/pixel_digivolve.otf" id="2_ktuci"]
 [ext_resource type="Texture2D" uid="uid://bxdb4mmqkexdd" path="res://card_back4.webp" id="3_ktuci"]
 [ext_resource type="Shader" uid="uid://cq4ms55s2wenh" path="res://card_image.gdshader" id="4_kg30u"]

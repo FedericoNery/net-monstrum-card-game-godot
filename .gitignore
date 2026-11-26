@@ -31,3 +31,5 @@ mono_crash.*.json
 3d/sprite3d/addons
 
 /addons
+# Resultado de tests/run_tests.tscn
+tests/results.xml

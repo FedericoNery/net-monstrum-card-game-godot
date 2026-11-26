@@ -1,24 +1,22 @@
-class_name CardEnergy extends Card
+class_name CardEnergy extends CardProgramming
+# Programación de energía: suma S-Energy al jugador o se la resta al rival.
 
-var color: DB.COLORS_CARD
 var energyCount: int
-	
-func _init(card_data):
+
+func _init(card_data: Dictionary = {}) -> void:
+	energyCount = card_data.get("energyCount", 0)
 	super._init(card_data)
-	color = card_data.color
-	energyCount = card_data.energyCount
-	description = _build_description()
+	type = DB.CARD_TYPE.ENERGY
+
+func _default_effects() -> Array:
+	return [{
+		"op": "modify_energy",
+		"who": "self" if energyCount >= 0 else "opponent",
+		"color": DB.COLORS_CARD.keys()[color] if has_color() else "ALL",
+		"amount": energyCount,
+	}]
 
 func _build_description() -> String:
-	var color_name := ""
-	match color:
-		DB.COLORS_CARD.RED: color_name = "roja"
-		DB.COLORS_CARD.BLUE: color_name = "azul"
-		DB.COLORS_CARD.GREEN: color_name = "verde"
-		DB.COLORS_CARD.WHITE: color_name = "blanca"
-		DB.COLORS_CARD.BLACK: color_name = "negra"
-		DB.COLORS_CARD.BROWN: color_name = "marrón"
-
 	if energyCount >= 0:
-		return "Otorga %d punto(s) de S-Energy %s." % [energyCount, color_name]
-	return "Resta %d punto(s) de S-Energy %s al rival." % [abs(energyCount), color_name]
+		return "Otorga %d punto(s) de S-Energy %s." % [energyCount, DB.color_name(color)]
+	return "Resta %d punto(s) de S-Energy %s al rival." % [abs(energyCount), DB.color_name(color)]

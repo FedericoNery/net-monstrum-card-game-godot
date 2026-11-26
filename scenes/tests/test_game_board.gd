@@ -20,7 +20,7 @@ func _on_view_hand_pressed() -> void:
 func _on_search_deck_pressed() -> void:
 	var cards = []
 	for i in range(15):
-		cards.append(DB.CARDS_DATA[i])
+		cards.append(DB.all_cards()[i])
 	$GameBoard.open_deck_search(cards)
 
 func _on_add_combo_pressed() -> void:

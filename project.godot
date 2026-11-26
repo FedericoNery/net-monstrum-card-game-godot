@@ -8,17 +8,25 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="tcgexample"
-run/main_scene="uid://dmryme26ojevj"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+run/main_scene="res://scenes/game_board.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 CardsDatabase="*res://cards_database.gd"
+EnergyTracker="*res://domain/energy_tracker.gd"
 NetworkManager="*res://scenes/network_manager.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+EconomyManager="*res://domain/economy_manager.gd"
+BoosterPack="*res://domain/booster_pack.gd"
 
 [display]
 
@@ -27,7 +35,7 @@ window/size/viewport_height=1080
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg", "res://addons/gut/plugin.cfg")
 
 [rendering]
 

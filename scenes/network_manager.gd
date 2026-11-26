@@ -1,5 +1,4 @@
 extends Node
-class_name NetworkManager
 
 const PORT := 7777
 const MAX_PLAYERS := 2

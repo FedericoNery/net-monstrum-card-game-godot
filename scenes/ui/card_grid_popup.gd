@@ -19,6 +19,8 @@ func open(title: String, cards: Array, opts: Dictionary = {}) -> void:
 	for card_data in cards:
 		var slot := Control.new()
 		slot.custom_minimum_size = SLOT_SIZE
+		# La carta dibuja su Panel con z_index -1: sin esto quedaría detrás del marco.
+		slot.z_index = 2
 		var visual: Node
 		if face_up:
 			visual = CARD_SCENE.instantiate()
